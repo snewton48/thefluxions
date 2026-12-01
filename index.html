@@ -1,32 +1,28 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <title>The Fluxions | Beyond Constraint</title>
 
-  <meta
-    name="description"
-    content="The Fluxions — thinking past the edge of the possible."
-  >
+  
+  
 
-  <!-- Google Font -->
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
-    rel="stylesheet"
-  >
+  The Fluxions | Beyond Constraint
 
-  <style>
+  
+
+  
+  
+
+  
+
+  
 
     :root {
-      --bg: #221912;
-      --bg-light: #302219;
-      --text: #e5e7eb;
-      --muted: #b8ada3;
-      --soft: #cfc6bd;
-      --accent: #b98b62;
-      --border: rgba(229, 231, 235, 0.14);
+      --background: #221912;
+      --background-deep: #17100c;
+      --cream: #eee2bd;
+      --cream-soft: #d8ccb0;
+      --muted: #a99c8c;
+      --line: rgba(238, 226, 189, 0.15);
+      --glow: rgba(238, 226, 189, 0.06);
     }
 
     * {
@@ -39,337 +35,596 @@
 
     body {
       margin: 0;
-      font-family: 'Inter', sans-serif;
+      font-family: "Inter", sans-serif;
       background:
         radial-gradient(
           circle at 50% 20%,
-          #302219 0%,
-          #221912 45%,
-          #18110d 100%
+          #2c2017 0%,
+          var(--background) 45%,
+          var(--background-deep) 100%
         );
-      color: var(--text);
+
+      color: var(--cream);
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* Grain overlay */
+
+    /* --------------------------------
+       GRAIN
+    -------------------------------- */
+
     body::before {
       content: "";
       position: fixed;
       inset: 0;
+
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.035'/%3E%3C/svg%3E");
+
       pointer-events: none;
       z-index: 100;
     }
 
-    /* Mouse-following glow */
+
+    /* --------------------------------
+       MOUSE GLOW
+    -------------------------------- */
+
     .glow {
       position: fixed;
-      width: 500px;
-      height: 500px;
+      width: 600px;
+      height: 600px;
       border-radius: 50%;
-      pointer-events: none;
-      z-index: 0;
+
       background:
         radial-gradient(
           circle,
-          rgba(185, 139, 98, 0.08),
+          var(--glow) 0%,
           transparent 65%
         );
+
+      pointer-events: none;
+      z-index: 0;
+
       transform: translate(-50%, -50%);
-      transition: left 0.1s ease-out, top 0.1s ease-out;
+
+      opacity: 0;
+      transition: opacity 1s ease;
     }
 
 
-    /* HERO */
+    /* --------------------------------
+       HERO
+    -------------------------------- */
 
     .hero {
       min-height: 100vh;
+
       display: flex;
       align-items: center;
       justify-content: center;
+
+      padding: 35px 20px 80px;
+
       text-align: center;
       position: relative;
-      padding: 40px 20px;
     }
 
-    .container {
-      max-width: 900px;
+    .hero-inner {
       width: 100%;
+      max-width: 1000px;
       position: relative;
       z-index: 2;
     }
+
+
+    /*
+       LOGO
+
+       This uses the landscape JPG you uploaded.
+    */
 
     .logo {
-      max-width: 500px;
-      width: 90%;
-      margin: 0 auto 38px;
+      width: 92%;
+      max-width: 780px;
+      height: auto;
+
       display: block;
 
-      opacity: 0;
-      transform: translateY(15px);
-      animation: fadeUp 1.2s forwards;
-    }
-
-    h1 {
-      font-size: clamp(2.4rem, 6vw, 4rem);
-      font-weight: 600;
-      margin: 0 0 15px;
-      letter-spacing: -0.04em;
+      margin:
+        0 auto 35px;
 
       opacity: 0;
-      transform: translateY(15px);
-      animation: fadeUp 1.2s 0.2s forwards;
+
+      transform:
+        translateY(10px)
+        scale(0.985);
+
+      animation:
+        logoReveal 1.8s ease forwards;
     }
+
+
+    .hero-title {
+      font-size:
+        clamp(1.5rem, 4vw, 2.4rem);
+
+      font-weight: 300;
+
+      letter-spacing: 0.04em;
+
+      margin:
+        0 0 15px;
+
+      opacity: 0;
+
+      animation:
+        reveal 1.5s 0.6s ease forwards;
+    }
+
 
     .tagline {
-      min-height: 30px;
-      font-size: 1.2rem;
-      font-weight: 300;
-      color: var(--soft);
-      margin: 0 0 38px;
-
-      opacity: 0;
-      transform: translateY(15px);
-      animation: fadeUp 1.2s 0.4s forwards;
-    }
-
-    .actions {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-
-      opacity: 0;
-      transform: translateY(15px);
-      animation: fadeUp 1.2s 0.6s forwards;
-    }
-
-    .button {
-      display: inline-block;
-      padding: 12px 24px;
-      border-radius: 999px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      cursor: pointer;
-      font-family: inherit;
-      transition:
-        transform 0.2s ease,
-        background 0.2s ease,
-        border-color 0.2s ease;
-    }
-
-    .button:hover {
-      transform: translateY(-2px);
-    }
-
-    .button-primary {
-      color: #1b130e;
-      background: var(--text);
-      border: 1px solid var(--text);
-    }
-
-    .button-primary:hover {
-      background: white;
-    }
-
-    .button-secondary {
-      color: var(--text);
-      background: transparent;
-      border: 1px solid var(--border);
-    }
-
-    .button-secondary:hover {
-      border-color: rgba(229, 231, 235, 0.5);
-      background: rgba(255,255,255,0.03);
-    }
-
-    .scroll-hint {
-      position: absolute;
-      bottom: 35px;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.7rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
       color: var(--muted);
-      opacity: 0.45;
-    }
 
+      font-size:
+        clamp(0.85rem, 2vw, 1rem);
 
-    /* ABOUT */
-
-    .about {
-      position: relative;
-      z-index: 2;
-      max-width: 1000px;
-      margin: 0 auto;
-      padding: 120px 25px 140px;
-      text-align: center;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.2em;
-      font-size: 0.7rem;
-      margin-bottom: 20px;
-    }
-
-    .about h2 {
-      font-size: clamp(2rem, 5vw, 3rem);
-      letter-spacing: -0.04em;
-      margin: 0 auto 25px;
-      max-width: 700px;
-    }
-
-    .intro {
-      color: var(--soft);
       font-weight: 300;
-      font-size: 1.1rem;
-      line-height: 1.8;
-      max-width: 690px;
-      margin: 0 auto 70px;
-    }
 
+      letter-spacing: 0.06em;
 
-    /* IDEA CARDS */
-
-    .ideas {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 15px;
-      text-align: left;
-    }
-
-    .idea {
-      border: 1px solid var(--border);
-      background: rgba(255,255,255,0.018);
-      padding: 30px;
-      border-radius: 14px;
-      cursor: pointer;
-      transition:
-        transform 0.25s ease,
-        border-color 0.25s ease,
-        background 0.25s ease;
-    }
-
-    .idea:hover {
-      transform: translateY(-5px);
-      border-color: rgba(185, 139, 98, 0.4);
-      background: rgba(255,255,255,0.03);
-    }
-
-    .number {
-      font-size: 0.7rem;
-      color: var(--accent);
       margin-bottom: 40px;
-    }
 
-    .idea h3 {
-      margin: 0 0 10px;
-      font-size: 1.25rem;
-    }
-
-    .idea-summary {
-      color: var(--muted);
-      line-height: 1.6;
-      font-size: 0.9rem;
-      margin: 0;
-    }
-
-    .idea-extra {
-      max-height: 0;
-      overflow: hidden;
       opacity: 0;
-      color: var(--soft);
-      line-height: 1.6;
-      font-size: 0.85rem;
+
+      animation:
+        reveal 1.5s 0.9s ease forwards;
+    }
+
+
+    /* --------------------------------
+       ENTER BUTTON
+    -------------------------------- */
+
+    .enter-button {
+
+      background: transparent;
+
+      color: var(--cream);
+
+      border: 1px solid var(--line);
+
+      padding:
+        13px 28px;
+
+      font-family: inherit;
+
+      font-size: 0.72rem;
+
+      font-weight: 500;
+
+      letter-spacing: 0.18em;
+
+      cursor: pointer;
+
       transition:
-        max-height 0.4s ease,
-        opacity 0.4s ease,
-        margin 0.4s ease;
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+
+      opacity: 0;
+
+      animation:
+        reveal 1.5s 1.2s ease forwards;
     }
 
-    .idea.open .idea-extra {
-      max-height: 140px;
-      opacity: 1;
-      margin-top: 18px;
+
+    .enter-button:hover {
+      background:
+        rgba(238, 226, 189, 0.06);
+
+      border-color:
+        rgba(238, 226, 189, 0.45);
+
+      transform:
+        translateY(-2px);
     }
 
 
-    /* CONTACT */
+    /* --------------------------------
+       THOUGHT SECTION
+    -------------------------------- */
 
-    .contact-section {
+    .thought-section {
+
+      min-height: 100vh;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      padding:
+        100px 25px;
+
       text-align: center;
-      padding: 30px 20px 130px;
+
       position: relative;
+    }
+
+
+    .thought-inner {
+
+      max-width: 900px;
+
+      width: 100%;
+
+      position: relative;
+
       z-index: 2;
     }
 
-    .contact-section h2 {
-      font-size: clamp(1.8rem, 5vw, 2.8rem);
-      margin-bottom: 15px;
-    }
 
-    .contact-section p {
+    .small-heading {
+
+      font-size: 0.65rem;
+
+      letter-spacing: 0.25em;
+
       color: var(--muted);
-      margin-bottom: 30px;
+
+      margin-bottom: 45px;
     }
 
 
-    /* FOOTER */
+    /* THE MAIN INTERACTIVE QUESTION */
+
+    .question {
+
+      font-size:
+        clamp(2.2rem, 7vw, 5.2rem);
+
+      line-height: 1.05;
+
+      letter-spacing: -0.045em;
+
+      font-weight: 400;
+
+      max-width: 850px;
+
+      min-height: 220px;
+
+      margin:
+        0 auto 55px;
+
+      display: flex;
+
+      align-items: center;
+      justify-content: center;
+
+      transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+    }
+
+
+    .question.changing {
+
+      opacity: 0;
+
+      transform:
+        translateY(8px);
+    }
+
+
+    /* --------------------------------
+       THINK AGAIN
+    -------------------------------- */
+
+    .think-button {
+
+      border: none;
+
+      border-bottom:
+        1px solid var(--cream-soft);
+
+      padding:
+        8px 2px;
+
+      background: transparent;
+
+      color: var(--cream-soft);
+
+      font-family: inherit;
+
+      font-size: 0.72rem;
+
+      letter-spacing: 0.2em;
+
+      cursor: pointer;
+
+      transition:
+        color 0.25s ease,
+        border-color 0.25s ease;
+    }
+
+
+    .think-button:hover {
+
+      color: white;
+
+      border-color: white;
+    }
+
+
+    .counter {
+
+      margin-top: 22px;
+
+      font-size: 0.65rem;
+
+      color: var(--muted);
+
+      opacity: 0.55;
+
+      letter-spacing: 0.12em;
+    }
+
+
+    /* --------------------------------
+       MANIFESTO
+    -------------------------------- */
+
+    .manifesto {
+
+      max-width: 760px;
+
+      margin: auto;
+
+      padding:
+        100px 25px 160px;
+
+      position: relative;
+
+      z-index: 2;
+
+      text-align: center;
+    }
+
+
+    .manifesto-line {
+
+      width: 1px;
+      height: 75px;
+
+      margin:
+        0 auto 60px;
+
+      background:
+        linear-gradient(
+          transparent,
+          var(--line)
+        );
+    }
+
+
+    .manifesto p {
+
+      font-size:
+        clamp(1.2rem, 3vw, 1.65rem);
+
+      font-weight: 300;
+
+      line-height: 1.7;
+
+      color: var(--cream-soft);
+
+      margin:
+        0 0 35px;
+    }
+
+
+    .manifesto strong {
+
+      color: var(--cream);
+
+      font-weight: 500;
+    }
+
+
+    /* --------------------------------
+       CONTACT
+    -------------------------------- */
+
+    .contact {
+
+      padding:
+        80px 20px 120px;
+
+      text-align: center;
+
+      position: relative;
+
+      z-index: 2;
+    }
+
+
+    .contact-label {
+
+      font-size: 0.65rem;
+
+      letter-spacing: 0.25em;
+
+      color: var(--muted);
+
+      margin-bottom: 25px;
+    }
+
+
+    .contact h2 {
+
+      font-size:
+        clamp(1.8rem, 4vw, 2.8rem);
+
+      font-weight: 300;
+
+      margin:
+        0 0 35px;
+    }
+
+
+    .email {
+
+      color: var(--cream);
+
+      text-decoration: none;
+
+      border-bottom:
+        1px solid var(--line);
+
+      padding-bottom: 5px;
+
+      transition:
+        border-color 0.25s ease;
+    }
+
+
+    .email:hover {
+
+      border-color:
+        var(--cream);
+    }
+
+
+    /* --------------------------------
+       FOOTER
+    -------------------------------- */
 
     footer {
+
+      border-top:
+        1px solid var(--line);
+
+      padding:
+        25px 20px;
+
       text-align: center;
-      padding: 25px 20px;
-      border-top: 1px solid var(--border);
+
+      font-size: 0.65rem;
+
       color: var(--muted);
-      font-size: 0.72rem;
+
+      letter-spacing: 0.08em;
+
       position: relative;
+
       z-index: 2;
     }
 
+
     .visits {
-      opacity: 0.5;
-      margin-left: 10px;
+
+      opacity: 0.45;
+
+      margin-left: 12px;
     }
 
 
-    /* ANIMATION */
+    /* --------------------------------
+       ANIMATIONS
+    -------------------------------- */
 
-    @keyframes fadeUp {
+    @keyframes logoReveal {
+
+      from {
+
+        opacity: 0;
+
+        transform:
+          translateY(10px)
+          scale(0.985);
+      }
+
       to {
+
         opacity: 1;
-        transform: translateY(0);
+
+        transform:
+          translateY(0)
+          scale(1);
       }
+
     }
 
 
-    /* MOBILE */
+    @keyframes reveal {
 
-    @media (max-width: 700px) {
+      from {
 
-      .ideas {
-        grid-template-columns: 1fr;
+        opacity: 0;
+
+        transform:
+          translateY(8px);
       }
+
+      to {
+
+        opacity: 1;
+
+        transform:
+          translateY(0);
+      }
+
+    }
+
+
+    /* --------------------------------
+       MOBILE
+    -------------------------------- */
+
+    @media (max-width: 600px) {
+
+      .hero {
+
+        padding:
+          30px 15px 60px;
+      }
+
 
       .logo {
-        width: 95%;
+
+        width: 100%;
+
+        margin-bottom: 30px;
       }
 
-      .about {
-        padding-top: 90px;
+
+      .question {
+
+        min-height: 260px;
       }
 
-      .scroll-hint {
-        display: none;
+
+      .thought-section {
+
+        padding:
+          80px 20px;
+      }
+
+
+      .manifesto {
+
+        padding:
+          80px 25px 120px;
       }
 
     }
 
+
+    /* Accessibility */
+
     @media (prefers-reduced-motion: reduce) {
+
       html {
         scroll-behavior: auto;
       }
@@ -377,307 +632,107 @@
       *,
       *::before,
       *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
+
+        animation-duration:
+          0.01ms !important;
+
+        animation-iteration-count:
+          1 !important;
+
+        transition-duration:
+          0.01ms !important;
       }
+
     }
 
-  </style>
-</head>
+  
 
 
-<body>
-
-  <div class="glow" id="glow"></div>
 
 
-  <!-- HERO -->
 
-  <section class="hero">
 
-    <div class="container">
+  <!-- Subtle light following mouse -->
 
-      <img
-        src="A53B52B3-F8BE-4130-AED2-7F926769CC78.png"
-        alt="The Fluxions logo"
-        class="logo"
-      >
+  
 
-      <h1>Beyond Constraint</h1>
 
-      <p class="tagline" id="tagline">
+
+  <!-- ================================
+       HERO
+  ================================= -->
+
+  
+
+    
+
+      
+
+
+      
+        Beyond Constraint
+      
+
+
+      
         Thinking past the edge of the possible
-      </p>
+      
 
-      <div class="actions">
 
-        <button
-          class="button button-primary"
-          id="exploreButton"
-          type="button"
-        >
-          Explore
-        </button>
+      
+        THINK DIFFERENTLY
+      
 
-        <a
-          class="button button-secondary"
-          href="mailto:steve@thefluxions.co.uk"
-        >
-          Get in touch
-        </a>
+    
 
-      </div>
+  
 
-    </div>
 
-    <div class="scroll-hint">
-      Explore ↓
-    </div>
 
-  </section>
+  <!-- ================================
+       INTERACTIVE THINKING
+  ================================= -->
 
+  
 
-  <!-- ABOUT -->
+    
 
-  <section class="about" id="about">
+      
+        A DIFFERENT QUESTION
+      
 
-    <div class="eyebrow">
-      The Fluxions
-    </div>
 
-    <h2>
-      What happens when you stop accepting the obvious answer?
-    </h2>
+      
+        WHAT IF THE CONSTRAINT<ms-copilot-line-break>
+        ISN'T THE PROBLEM?
+      
 
-    <p class="intro">
-      The Fluxions is a space for ideas, engineering, technology
-      and unconventional thinking. Exploring problems from different
-      angles, questioning assumptions and seeing what exists beyond
-      the usual constraints.
-    </p>
 
+      
+        THINK AGAIN
+      
 
-    <div class="ideas">
 
-      <article class="idea" tabindex="0" role="button" aria-expanded="false">
+      
+        01 / 18
+      
 
-        <div class="number">01</div>
+    
 
-        <h3>Think</h3>
+  
 
-        <p class="idea-summary">
-          Step back from the obvious answer.
-        </p>
 
-        <div class="idea-extra">
-          Explore the problem before deciding what the solution
-          is supposed to look like.
-        </div>
 
-      </article>
+  <!-- ================================
+       MANIFESTO
+  ================================= -->
 
+  
 
-      <article class="idea" tabindex="0" role="button" aria-expanded="false">
+    
 
-        <div class="number">02</div>
 
-        <h3>Challenge</h3>
+    
 
-        <p class="idea-summary">
-          Question the assumptions creating the constraint.
-        </p>
-
-        <div class="idea-extra">
-          Some constraints are real. Others exist simply because
-          nobody has challenged them yet.
-        </div>
-
-      </article>
-
-
-      <article class="idea" tabindex="0" role="button" aria-expanded="false">
-
-        <div class="number">03</div>
-
-        <h3>Create</h3>
-
-        <p class="idea-summary">
-          Turn interesting thinking into something tangible.
-        </p>
-
-        <div class="idea-extra">
-          Engineering, experimentation and technology become useful
-          when ideas move beyond discussion and into reality.
-        </div>
-
-      </article>
-
-    </div>
-
-  </section>
-
-
-  <!-- CONTACT -->
-
-  <section class="contact-section">
-
-    <div class="eyebrow">
-      Start a conversation
-    </div>
-
-    <h2>Have an interesting problem?</h2>
-
-    <p>
-      Sometimes the best place to start is simply asking a different question.
-    </p>
-
-    <a
-      class="button button-primary"
-      href="mailto:steve@thefluxions.co.uk?subject=The%20Fluxions%20Enquiry"
-    >
-      steve@thefluxions.co.uk
-    </a>
-
-  </section>
-
-
-  <!-- FOOTER -->
-
-  <footer>
-
-    © <span id="year"></span> The Fluxions
-
-    <span class="visits" id="visit-counter"></span>
-
-  </footer>
-
-
-  <script>
-
-    /*
-       TAGLINE ROTATION
-    */
-
-    const messages = [
-      "Thinking past the edge of the possible",
-      "Question the constraint",
-      "Challenge the obvious",
-      "Explore what could be"
-    ];
-
-    const tagline = document.getElementById("tagline");
-
-    let messageIndex = 0;
-
-    setInterval(() => {
-
-      tagline.style.opacity = "0";
-
-      setTimeout(() => {
-
-        messageIndex = (messageIndex + 1) % messages.length;
-
-        tagline.textContent = messages[messageIndex];
-
-        tagline.style.opacity = "1";
-
-      }, 400);
-
-    }, 4000);
-
-
-
-    /*
-       EXPLORE BUTTON
-    */
-
-    document
-      .getElementById("exploreButton")
-      .addEventListener("click", () => {
-
-        document
-          .getElementById("about")
-          .scrollIntoView({
-            behavior: "smooth"
-          });
-
-      });
-
-
-
-    /*
-       EXPANDABLE IDEA CARDS
-    */
-
-    document.querySelectorAll(".idea").forEach(card => {
-
-      const toggleCard = () => {
-        const expanded = card.classList.toggle("open");
-        card.setAttribute("aria-expanded", expanded ? "true" : "false");
-      };
-
-      card.addEventListener("click", toggleCard);
-
-      card.addEventListener("keydown", event => {
-        if (event.key === "Enter" || event.key === " ") {
-          event.preventDefault();
-          toggleCard();
-        }
-      });
-
-    });
-
-
-
-    /*
-       MOUSE GLOW
-    */
-
-    const glow = document.getElementById("glow");
-
-    document.addEventListener("mousemove", event => {
-
-      glow.style.left = event.clientX + "px";
-      glow.style.top = event.clientY + "px";
-
-    });
-
-
-
-    /*
-       VISIT COUNTER
-       Counts visits from the current browser.
-    */
-
-    try {
-
-      const visitKey = "fluxions-visits";
-
-      const visits =
-        (Number(localStorage.getItem(visitKey)) || 0) + 1;
-
-      localStorage.setItem(visitKey, visits);
-
-      document.getElementById("visit-counter").textContent =
-        "• " + visits.toLocaleString() + " visits";
-
-    } catch (error) {
-
-      document.getElementById("visit-counter").textContent = "";
-
-    }
-
-
-
-    /*
-       CURRENT YEAR
-    */
-
-    document.getElementById("year").textContent =
-      new Date().getFullYear();
-
-  </script>
-
-</body>
-</html>
+      Progress rarely begins with knowing
+      the answer.
