@@ -2,6 +2,7 @@
 
 
   
+
   
 
   The Fluxions | Beyond Constraint
@@ -9,72 +10,98 @@
   
 
   
-  
 
   
 
   
+
+
+  
+
+    /* ========================================
+       COLOURS
+    ======================================== */
 
     :root {
       --background: #221912;
-      --background-deep: #17100c;
+      --background-deep: #160f0b;
+
       --cream: #eee2bd;
       --cream-soft: #d8ccb0;
+
       --muted: #a99c8c;
+
       --line: rgba(238, 226, 189, 0.15);
-      --glow: rgba(238, 226, 189, 0.06);
+
+      --glow: rgba(238, 226, 189, 0.07);
     }
+
 
     * {
       box-sizing: border-box;
     }
 
+
     html {
       scroll-behavior: smooth;
     }
 
+
     body {
       margin: 0;
-      font-family: "Inter", sans-serif;
+
+      font-family:
+        "Inter",
+        sans-serif;
+
       background:
         radial-gradient(
           circle at 50% 20%,
-          #2c2017 0%,
+          #2d2118 0%,
           var(--background) 45%,
           var(--background-deep) 100%
         );
 
       color: var(--cream);
+
       min-height: 100vh;
+
       overflow-x: hidden;
     }
 
 
-    /* --------------------------------
-       GRAIN
-    -------------------------------- */
+
+    /* ========================================
+       SUBTLE GRAIN
+    ======================================== */
 
     body::before {
       content: "";
+
       position: fixed;
+
       inset: 0;
 
       background:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.035'/%3E%3C/svg%3E");
 
       pointer-events: none;
+
       z-index: 100;
     }
 
 
-    /* --------------------------------
+
+    /* ========================================
        MOUSE GLOW
-    -------------------------------- */
+    ======================================== */
 
     .glow {
       position: fixed;
-      width: 600px;
-      height: 600px;
+
+      width: 650px;
+      height: 650px;
+
       border-radius: 50%;
 
       background:
@@ -85,49 +112,65 @@
         );
 
       pointer-events: none;
+
       z-index: 0;
 
-      transform: translate(-50%, -50%);
+      transform:
+        translate(-50%, -50%);
 
       opacity: 0;
-      transition: opacity 1s ease;
+
+      transition:
+        opacity 0.8s ease;
     }
 
 
-    /* --------------------------------
+
+    /* ========================================
        HERO
-    -------------------------------- */
+    ======================================== */
 
     .hero {
       min-height: 100vh;
 
       display: flex;
+
       align-items: center;
+
       justify-content: center;
 
-      padding: 35px 20px 80px;
-
       text-align: center;
+
       position: relative;
+
+      padding:
+        40px 20px 90px;
     }
+
 
     .hero-inner {
       width: 100%;
+
       max-width: 1000px;
+
       position: relative;
+
       z-index: 2;
     }
 
 
-    /*
+
+    /* ========================================
        LOGO
 
-       This uses the landscape JPG you uploaded.
-    */
+       This references your ORIGINAL PNG
+    ======================================== */
 
     .logo {
       width: 92%;
-      max-width: 780px;
+
+      max-width: 700px;
+
       height: auto;
 
       display: block;
@@ -138,7 +181,7 @@
       opacity: 0;
 
       transform:
-        translateY(10px)
+        translateY(12px)
         scale(0.985);
 
       animation:
@@ -146,16 +189,21 @@
     }
 
 
+
+    /* ========================================
+       BEYOND CONSTRAINT
+    ======================================== */
+
     .hero-title {
       font-size:
-        clamp(1.5rem, 4vw, 2.4rem);
+        clamp(1.6rem, 4vw, 2.5rem);
 
       font-weight: 300;
 
       letter-spacing: 0.04em;
 
       margin:
-        0 0 15px;
+        0 0 14px;
 
       opacity: 0;
 
@@ -174,7 +222,8 @@
 
       letter-spacing: 0.06em;
 
-      margin-bottom: 40px;
+      margin:
+        0 0 42px;
 
       opacity: 0;
 
@@ -183,40 +232,43 @@
     }
 
 
-    /* --------------------------------
-       ENTER BUTTON
-    -------------------------------- */
+
+    /* ========================================
+       THINK DIFFERENTLY BUTTON
+    ======================================== */
 
     .enter-button {
+      appearance: none;
 
       background: transparent;
 
       color: var(--cream);
 
-      border: 1px solid var(--line);
+      border:
+        1px solid var(--line);
 
       padding:
-        13px 28px;
+        14px 29px;
 
       font-family: inherit;
 
-      font-size: 0.72rem;
+      font-size: 0.7rem;
 
       font-weight: 500;
 
-      letter-spacing: 0.18em;
+      letter-spacing: 0.19em;
 
       cursor: pointer;
-
-      transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        transform 0.3s ease;
 
       opacity: 0;
 
       animation:
         reveal 1.5s 1.2s ease forwards;
+
+      transition:
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
     }
 
 
@@ -225,39 +277,91 @@
         rgba(238, 226, 189, 0.06);
 
       border-color:
-        rgba(238, 226, 189, 0.45);
+        rgba(238, 226, 189, 0.5);
 
       transform:
         translateY(-2px);
     }
 
 
-    /* --------------------------------
+    .enter-button:focus-visible,
+    .think-button:focus-visible,
+    .email:focus-visible {
+      outline:
+        2px solid var(--cream);
+
+      outline-offset:
+        6px;
+    }
+
+
+
+    /* ========================================
+       SCROLL MARKER
+    ======================================== */
+
+    .scroll-marker {
+      position: absolute;
+
+      bottom: 25px;
+
+      left: 50%;
+
+      transform:
+        translateX(-50%);
+
+      color: var(--muted);
+
+      font-size: 0.6rem;
+
+      letter-spacing: 0.2em;
+
+      opacity: 0;
+
+      animation:
+        reveal 1.5s 1.8s ease forwards;
+    }
+
+
+    .scroll-arrow {
+      display: block;
+
+      margin-top: 8px;
+
+      font-size: 1rem;
+
+      animation:
+        drift 2s infinite ease-in-out;
+    }
+
+
+
+    /* ========================================
        THOUGHT SECTION
-    -------------------------------- */
+    ======================================== */
 
     .thought-section {
-
       min-height: 100vh;
 
       display: flex;
-      align-items: center;
-      justify-content: center;
 
-      padding:
-        100px 25px;
+      align-items: center;
+
+      justify-content: center;
 
       text-align: center;
 
       position: relative;
+
+      padding:
+        100px 25px;
     }
 
 
     .thought-inner {
-
-      max-width: 900px;
-
       width: 100%;
+
+      max-width: 950px;
 
       position: relative;
 
@@ -266,33 +370,34 @@
 
 
     .small-heading {
-
       font-size: 0.65rem;
 
-      letter-spacing: 0.25em;
+      letter-spacing: 0.26em;
 
       color: var(--muted);
 
-      margin-bottom: 45px;
+      margin-bottom: 50px;
     }
 
 
-    /* THE MAIN INTERACTIVE QUESTION */
+
+    /* ========================================
+       INTERACTIVE QUESTION
+    ======================================== */
 
     .question {
-
       font-size:
-        clamp(2.2rem, 7vw, 5.2rem);
+        clamp(2.3rem, 7vw, 5.3rem);
 
-      line-height: 1.05;
+      line-height: 1.04;
 
       letter-spacing: -0.045em;
 
       font-weight: 400;
 
-      max-width: 850px;
+      max-width: 900px;
 
-      min-height: 220px;
+      min-height: 250px;
 
       margin:
         0 auto 55px;
@@ -300,28 +405,36 @@
       display: flex;
 
       align-items: center;
+
       justify-content: center;
+
+      text-wrap: balance;
 
       transition:
         opacity 0.35s ease,
-        transform 0.35s ease;
+        transform 0.35s ease,
+        filter 0.35s ease;
     }
 
 
     .question.changing {
-
       opacity: 0;
 
       transform:
-        translateY(8px);
+        translateY(10px);
+
+      filter:
+        blur(3px);
     }
 
 
-    /* --------------------------------
-       THINK AGAIN
-    -------------------------------- */
+
+    /* ========================================
+       THINK AGAIN BUTTON
+    ======================================== */
 
     .think-button {
+      appearance: none;
 
       border: none;
 
@@ -329,7 +442,7 @@
         1px solid var(--cream-soft);
 
       padding:
-        8px 2px;
+        9px 2px;
 
       background: transparent;
 
@@ -337,52 +450,58 @@
 
       font-family: inherit;
 
-      font-size: 0.72rem;
+      font-size: 0.7rem;
 
-      letter-spacing: 0.2em;
+      letter-spacing: 0.21em;
 
       cursor: pointer;
 
       transition:
         color 0.25s ease,
-        border-color 0.25s ease;
+        border-color 0.25s ease,
+        letter-spacing 0.25s ease;
     }
 
 
     .think-button:hover {
+      color: #ffffff;
 
-      color: white;
+      border-color: #ffffff;
 
-      border-color: white;
+      letter-spacing:
+        0.25em;
     }
 
 
     .counter {
+      margin-top: 24px;
 
-      margin-top: 22px;
-
-      font-size: 0.65rem;
+      font-size: 0.62rem;
 
       color: var(--muted);
 
-      opacity: 0.55;
+      opacity: 0.5;
 
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
+
+      font-variant-numeric:
+        tabular-nums;
     }
 
 
-    /* --------------------------------
+
+    /* ========================================
        MANIFESTO
-    -------------------------------- */
+    ======================================== */
 
     .manifesto {
+      max-width: 780px;
 
-      max-width: 760px;
-
-      margin: auto;
+      margin:
+        0 auto;
 
       padding:
-        100px 25px 160px;
+        100px 25px 170px;
 
       position: relative;
 
@@ -393,12 +512,12 @@
 
 
     .manifesto-line {
-
       width: 1px;
-      height: 75px;
+
+      height: 85px;
 
       margin:
-        0 auto 60px;
+        0 auto 65px;
 
       background:
         linear-gradient(
@@ -409,37 +528,35 @@
 
 
     .manifesto p {
-
       font-size:
-        clamp(1.2rem, 3vw, 1.65rem);
+        clamp(1.15rem, 3vw, 1.65rem);
 
       font-weight: 300;
 
-      line-height: 1.7;
+      line-height: 1.75;
 
       color: var(--cream-soft);
 
       margin:
-        0 0 35px;
+        0 0 38px;
     }
 
 
     .manifesto strong {
-
       color: var(--cream);
 
       font-weight: 500;
     }
 
 
-    /* --------------------------------
+
+    /* ========================================
        CONTACT
-    -------------------------------- */
+    ======================================== */
 
     .contact {
-
       padding:
-        80px 20px 120px;
+        60px 20px 130px;
 
       text-align: center;
 
@@ -450,30 +567,29 @@
 
 
     .contact-label {
+      font-size: 0.62rem;
 
-      font-size: 0.65rem;
-
-      letter-spacing: 0.25em;
+      letter-spacing: 0.26em;
 
       color: var(--muted);
 
-      margin-bottom: 25px;
+      margin-bottom: 27px;
     }
 
 
     .contact h2 {
-
       font-size:
         clamp(1.8rem, 4vw, 2.8rem);
 
       font-weight: 300;
 
       margin:
-        0 0 35px;
+        0 0 38px;
     }
 
 
     .email {
+      display: inline-block;
 
       color: var(--cream);
 
@@ -482,26 +598,31 @@
       border-bottom:
         1px solid var(--line);
 
-      padding-bottom: 5px;
+      padding-bottom: 6px;
+
+      font-size:
+        clamp(0.85rem, 2vw, 1rem);
 
       transition:
-        border-color 0.25s ease;
+        border-color 0.25s ease,
+        color 0.25s ease;
     }
 
 
     .email:hover {
+      color: #ffffff;
 
       border-color:
         var(--cream);
     }
 
 
-    /* --------------------------------
+
+    /* ========================================
        FOOTER
-    -------------------------------- */
+    ======================================== */
 
     footer {
-
       border-top:
         1px solid var(--line);
 
@@ -510,11 +631,11 @@
 
       text-align: center;
 
-      font-size: 0.65rem;
+      font-size: 0.62rem;
 
       color: var(--muted);
 
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
 
       position: relative;
 
@@ -523,30 +644,28 @@
 
 
     .visits {
-
       opacity: 0.45;
 
       margin-left: 12px;
     }
 
 
-    /* --------------------------------
+
+    /* ========================================
        ANIMATIONS
-    -------------------------------- */
+    ======================================== */
 
     @keyframes logoReveal {
 
       from {
-
         opacity: 0;
 
         transform:
-          translateY(10px)
+          translateY(12px)
           scale(0.985);
       }
 
       to {
-
         opacity: 1;
 
         transform:
@@ -560,7 +679,6 @@
     @keyframes reveal {
 
       from {
-
         opacity: 0;
 
         transform:
@@ -568,7 +686,6 @@
       }
 
       to {
-
         opacity: 1;
 
         transform:
@@ -578,50 +695,78 @@
     }
 
 
-    /* --------------------------------
+    @keyframes drift {
+
+      0%,
+      100% {
+        transform:
+          translateY(0);
+      }
+
+      50% {
+        transform:
+          translateY(5px);
+      }
+
+    }
+
+
+
+    /* ========================================
        MOBILE
-    -------------------------------- */
+    ======================================== */
 
     @media (max-width: 600px) {
 
       .hero {
-
         padding:
-          30px 15px 60px;
+          30px 15px 70px;
       }
 
 
       .logo {
-
         width: 100%;
+
+        max-width: 520px;
 
         margin-bottom: 30px;
       }
 
 
       .question {
+        min-height: 280px;
 
-        min-height: 260px;
+        font-size:
+          clamp(2.1rem, 10vw, 3.5rem);
       }
 
 
       .thought-section {
-
         padding:
           80px 20px;
       }
 
 
       .manifesto {
-
         padding:
           80px 25px 120px;
+      }
+
+
+      .visits {
+        display: block;
+
+        margin:
+          8px 0 0;
       }
 
     }
 
 
-    /* Accessibility */
+
+    /* ========================================
+       REDUCED MOTION ACCESSIBILITY
+    ======================================== */
 
     @media (prefers-reduced-motion: reduce) {
 
@@ -629,10 +774,10 @@
         scroll-behavior: auto;
       }
 
+
       *,
       *::before,
       *::after {
-
         animation-duration:
           0.01ms !important;
 
@@ -652,19 +797,25 @@
 
 
 
-  <!-- Subtle light following mouse -->
+
+  <!-- Subtle mouse-following light -->
 
   
 
 
 
-  <!-- ================================
-       HERO
-  ================================= -->
+  <!-- =======================================
+       LANDING PAGE
+  ======================================== -->
 
   
 
     
+
+
+      <!--
+        THIS USES YOUR EXISTING PNG FILE
+      -->
 
       
 
@@ -685,17 +836,29 @@
 
     
 
+
+    
+
+      EXPLORE
+
+      
+        ↓
+      
+
+    
+
   
 
 
 
-  <!-- ================================
-       INTERACTIVE THINKING
-  ================================= -->
+  <!-- =======================================
+       INTERACTIVE THOUGHT ENGINE
+  ======================================== -->
 
   
 
     
+
 
       
         A DIFFERENT QUESTION
@@ -723,9 +886,9 @@
 
 
 
-  <!-- ================================
-       MANIFESTO
-  ================================= -->
+  <!-- =======================================
+       THE IDEA
+  ======================================== -->
 
   
 
@@ -736,3 +899,93 @@
 
       Progress rarely begins with knowing
       the answer.
+
+    
+
+
+    
+
+      It begins by asking whether
+
+      
+        we are solving the right problem.
+      
+
+    
+
+
+    
+
+      The Fluxions explores ideas,
+      engineering and technology beyond
+      the boundaries of conventional thinking.
+
+    
+
+  
+
+
+
+  <!-- =======================================
+       CONTACT
+  ======================================== -->
+
+  
+
+    
+      CONTINUE THE THOUGHT
+    
+
+
+    
+      Have an interesting problem?
+    
+
+
+    
+      steve@thefluxions.co.uk
+    
+
+  
+
+
+
+  <!-- =======================================
+       FOOTER
+  ======================================== -->
+
+  
+
+    ©
+    
+    THE FLUXIONS
+
+    
+
+  
+
+
+
+  
+
+
+    /* ========================================
+       THE THOUGHTS
+
+       You can add, remove or rewrite any
+       of these later.
+    ======================================== */
+
+    const thoughts = [
+
+      "WHAT IF THE CONSTRAINT<ms-copilot-line-break>ISN'T THE PROBLEM?",
+
+      "WHAT IF THE OBVIOUS<ms-copilot-line-break>ANSWER IS WRONG?",
+
+      "WHAT WOULD WE TRY<ms-copilot-line-break>IF FAILURE WAS USEFUL?",
+
+      "WHAT EXISTS BEYOND<ms-copilot-line-break>WHAT WE ALREADY KNOW?",
+
+      "WHAT IF WE STARTED<ms-copilot-line-break>WITH THE QUESTION?",
+
+      "WHICH RULES ARE
