@@ -1,28 +1,32 @@
 <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>The Fluxions | Beyond Constraint</title>
 
-  
-  
+  <meta
+    name="description"
+    content="The Fluxions — thinking past the edge of the possible."
+  >
 
-  The Fluxions | Beyond Constraint
+  <!-- Google Font -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  >
 
-  
-
-  
-  
-
-  
-
-  
+  <style>
 
     :root {
-      --background: #221912;
-      --background-deep: #17100c;
-      --cream: #eee2bd;
-      --cream-soft: #d8ccb0;
-      --muted: #a99c8c;
-      --line: rgba(238, 226, 189, 0.15);
-      --glow: rgba(238, 226, 189, 0.07);
+      --bg: #221912;
+      --bg-light: #302219;
+      --text: #e5e7eb;
+      --muted: #b8ada3;
+      --soft: #cfc6bd;
+      --accent: #b98b62;
+      --border: rgba(229, 231, 235, 0.14);
     }
 
     * {
@@ -35,63 +39,46 @@
 
     body {
       margin: 0;
-      min-height: 100vh;
-      overflow-x: hidden;
-
-      font-family: "Inter", sans-serif;
-
-      color: var(--cream);
-
+      font-family: 'Inter', sans-serif;
       background:
         radial-gradient(
           circle at 50% 20%,
-          #2d2118 0%,
-          var(--background) 45%,
-          var(--background-deep) 100%
+          #302219 0%,
+          #221912 45%,
+          #18110d 100%
         );
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
     }
 
-
-    /* SUBTLE GRAIN */
-
+    /* Grain overlay */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
-
       background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.035'/%3E%3C/svg%3E");
-
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
       pointer-events: none;
       z-index: 100;
     }
 
-
-    /* MOUSE GLOW */
-
+    /* Mouse-following glow */
     .glow {
       position: fixed;
-      width: 650px;
-      height: 650px;
-
+      width: 500px;
+      height: 500px;
       border-radius: 50%;
-
+      pointer-events: none;
+      z-index: 0;
       background:
         radial-gradient(
           circle,
-          var(--glow) 0%,
+          rgba(185, 139, 98, 0.08),
           transparent 65%
         );
-
-      pointer-events: none;
-
       transform: translate(-50%, -50%);
-
-      opacity: 0;
-
-      transition: opacity 0.8s ease;
-
-      z-index: 0;
+      transition: left 0.1s ease-out, top 0.1s ease-out;
     }
 
 
@@ -99,243 +86,598 @@
 
     .hero {
       min-height: 100vh;
-
       display: flex;
       align-items: center;
       justify-content: center;
-
       text-align: center;
-
       position: relative;
-
-      padding: 40px 20px 90px;
+      padding: 40px 20px;
     }
 
-    .hero-inner {
+    .container {
+      max-width: 900px;
       width: 100%;
-      max-width: 1000px;
-
       position: relative;
-
       z-index: 2;
     }
-
-
-    /* EXISTING PNG LOGO */
 
     .logo {
       max-width: 500px;
-      width: 100%;
-      height: auto;
-
-      margin: 0 auto 40px;
-
+      width: 90%;
+      margin: 0 auto 38px;
       display: block;
 
       opacity: 0;
-
-      transform:
-        translateY(12px)
-        scale(0.985);
-
-      animation:
-        logoReveal 1.8s ease forwards;
+      transform: translateY(15px);
+      animation: fadeUp 1.2s forwards;
     }
 
-
-    /* HERO TEXT */
-
-    .hero-title {
-      font-size:
-        clamp(1.8rem, 4vw, 2.8rem);
-
-      font-weight: 400;
-
-      letter-spacing: -0.02em;
-
-      margin: 0 0 12px;
+    h1 {
+      font-size: clamp(2.4rem, 6vw, 4rem);
+      font-weight: 600;
+      margin: 0 0 15px;
+      letter-spacing: -0.04em;
 
       opacity: 0;
-
-      animation:
-        reveal 1.4s 0.5s ease forwards;
+      transform: translateY(15px);
+      animation: fadeUp 1.2s 0.2s forwards;
     }
 
     .tagline {
-      color: var(--muted);
-
-      font-size:
-        clamp(0.9rem, 2vw, 1.1rem);
-
+      min-height: 30px;
+      font-size: 1.2rem;
       font-weight: 300;
-
-      letter-spacing: 0.04em;
-
-      margin: 0 0 40px;
+      color: var(--soft);
+      margin: 0 0 38px;
 
       opacity: 0;
-
-      animation:
-        reveal 1.4s 0.8s ease forwards;
+      transform: translateY(15px);
+      animation: fadeUp 1.2s 0.4s forwards;
     }
 
-
-    /* THINK DIFFERENTLY BUTTON */
-
-    .enter-button {
-      appearance: none;
-
-      background: transparent;
-
-      color: var(--cream);
-
-      border: 1px solid var(--line);
-
-      padding: 14px 28px;
-
-      font-family: inherit;
-
-      font-size: 0.7rem;
-
-      font-weight: 500;
-
-      letter-spacing: 0.19em;
-
-      cursor: pointer;
-
-      opacity: 0;
-
-      animation:
-        reveal 1.4s 1.1s ease forwards;
-
-      transition:
-        background 0.3s ease,
-        border-color 0.3s ease,
-        color 0.3s ease,
-        transform 0.3s ease;
-    }
-
-    .enter-button:hover {
-      background:
-        rgba(238, 226, 189, 0.07);
-
-      border-color:
-        rgba(238, 226, 189, 0.55);
-
-      transform:
-        translateY(-2px);
-    }
-
-    .enter-button:focus-visible,
-    .think-button:focus-visible,
-    .email:focus-visible {
-      outline:
-        2px solid var(--cream);
-
-      outline-offset: 6px;
-    }
-
-
-    /* SCROLL INDICATOR */
-
-    .scroll-marker {
-      position: absolute;
-
-      bottom: 25px;
-      left: 50%;
-
-      transform: translateX(-50%);
-
-      color: var(--muted);
-
-      font-size: 0.6rem;
-
-      letter-spacing: 0.2em;
-
-      opacity: 0;
-
-      animation:
-        reveal 1.4s 1.7s ease forwards;
-    }
-
-    .scroll-arrow {
-      display: block;
-
-      margin-top: 8px;
-
-      font-size: 1rem;
-
-      animation:
-        drift 2s infinite ease-in-out;
-    }
-
-
-    /* INTERACTIVE QUESTION SECTION */
-
-    .thought-section {
-      min-height: 100vh;
-
+    .actions {
       display: flex;
-      align-items: center;
       justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
 
-      text-align: center;
-
-      position: relative;
-
-      padding: 100px 25px;
+      opacity: 0;
+      transform: translateY(15px);
+      animation: fadeUp 1.2s 0.6s forwards;
     }
 
-    .thought-inner {
-      width: 100%;
-      max-width: 950px;
+    .button {
+      display: inline-block;
+      padding: 12px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition:
+        transform 0.2s ease,
+        background 0.2s ease,
+        border-color 0.2s ease;
+    }
 
+    .button:hover {
+      transform: translateY(-2px);
+    }
+
+    .button-primary {
+      color: #1b130e;
+      background: var(--text);
+      border: 1px solid var(--text);
+    }
+
+    .button-primary:hover {
+      background: white;
+    }
+
+    .button-secondary {
+      color: var(--text);
+      background: transparent;
+      border: 1px solid var(--border);
+    }
+
+    .button-secondary:hover {
+      border-color: rgba(229, 231, 235, 0.5);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 35px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0.45;
+    }
+
+
+    /* ABOUT */
+
+    .about {
       position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 120px 25px 140px;
+      text-align: center;
+    }
 
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.2em;
+      font-size: 0.7rem;
+      margin-bottom: 20px;
+    }
+
+    .about h2 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      letter-spacing: -0.04em;
+      margin: 0 auto 25px;
+      max-width: 700px;
+    }
+
+    .intro {
+      color: var(--soft);
+      font-weight: 300;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      max-width: 690px;
+      margin: 0 auto 70px;
+    }
+
+
+    /* IDEA CARDS */
+
+    .ideas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 15px;
+      text-align: left;
+    }
+
+    .idea {
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.018);
+      padding: 30px;
+      border-radius: 14px;
+      cursor: pointer;
+      transition:
+        transform 0.25s ease,
+        border-color 0.25s ease,
+        background 0.25s ease;
+    }
+
+    .idea:hover {
+      transform: translateY(-5px);
+      border-color: rgba(185, 139, 98, 0.4);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .number {
+      font-size: 0.7rem;
+      color: var(--accent);
+      margin-bottom: 40px;
+    }
+
+    .idea h3 {
+      margin: 0 0 10px;
+      font-size: 1.25rem;
+    }
+
+    .idea-summary {
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 0.9rem;
+      margin: 0;
+    }
+
+    .idea-extra {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      color: var(--soft);
+      line-height: 1.6;
+      font-size: 0.85rem;
+      transition:
+        max-height 0.4s ease,
+        opacity 0.4s ease,
+        margin 0.4s ease;
+    }
+
+    .idea.open .idea-extra {
+      max-height: 140px;
+      opacity: 1;
+      margin-top: 18px;
+    }
+
+
+    /* CONTACT */
+
+    .contact-section {
+      text-align: center;
+      padding: 30px 20px 130px;
+      position: relative;
       z-index: 2;
     }
 
-    .small-heading {
-      font-size: 0.65rem;
+    .contact-section h2 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      margin-bottom: 15px;
+    }
 
-      letter-spacing: 0.26em;
-
+    .contact-section p {
       color: var(--muted);
-
-      margin-bottom: 50px;
+      margin-bottom: 30px;
     }
 
 
-    /* MAIN QUESTION */
+    /* FOOTER */
 
-    .question {
-      font-size:
-        clamp(2.3rem, 7vw, 5.3rem);
-
-      line-height: 1.04;
-
-      letter-spacing: -0.045em;
-
-      font-weight: 400;
-
-      max-width: 900px;
-
-      min-height: 250px;
-
-      margin: 0 auto 55px;
-
-      display: flex;
-
-      align-items: center;
-      justify-content: center;
-
-      transition:
-        opacity 0.35s ease,
-        transform 0.35s ease,
-        filter 0.35s ease;
+    footer {
+      text-align: center;
+      padding: 25px 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.72rem;
+      position: relative;
+      z-index: 2;
     }
 
-    .question.changing {
-      opacity: 0;
+    .visits {
+      opacity: 0.5;
+      margin-left: 10px;
+    }
 
-      transform:
+
+    /* ANIMATION */
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+
+    /* MOBILE */
+
+    @media (max-width: 700px) {
+
+      .ideas {
+        grid-template-columns: 1fr;
+      }
+
+      .logo {
+        width: 95%;
+      }
+
+      .about {
+        padding-top: 90px;
+      }
+
+      .scroll-hint {
+        display: none;
+      }
+
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <div class="glow" id="glow"></div>
+
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <div class="container">
+
+      <img
+        src="A53B52B3-F8BE-4130-AED2-7F926769CC78.png"
+        alt="The Fluxions logo"
+        class="logo"
+      >
+
+      <h1>Beyond Constraint</h1>
+
+      <p class="tagline" id="tagline">
+        Thinking past the edge of the possible
+      </p>
+
+      <div class="actions">
+
+        <button
+          class="button button-primary"
+          id="exploreButton"
+          type="button"
+        >
+          Explore
+        </button>
+
+        <a
+          class="button button-secondary"
+          href="mailto:steve@thefluxions.co.uk"
+        >
+          Get in touch
+        </a>
+
+      </div>
+
+    </div>
+
+    <div class="scroll-hint">
+      Explore ↓
+    </div>
+
+  </section>
+
+
+  <!-- ABOUT -->
+
+  <section class="about" id="about">
+
+    <div class="eyebrow">
+      The Fluxions
+    </div>
+
+    <h2>
+      What happens when you stop accepting the obvious answer?
+    </h2>
+
+    <p class="intro">
+      The Fluxions is a space for ideas, engineering, technology
+      and unconventional thinking. Exploring problems from different
+      angles, questioning assumptions and seeing what exists beyond
+      the usual constraints.
+    </p>
+
+
+    <div class="ideas">
+
+      <article class="idea" tabindex="0" role="button" aria-expanded="false">
+
+        <div class="number">01</div>
+
+        <h3>Think</h3>
+
+        <p class="idea-summary">
+          Step back from the obvious answer.
+        </p>
+
+        <div class="idea-extra">
+          Explore the problem before deciding what the solution
+          is supposed to look like.
+        </div>
+
+      </article>
+
+
+      <article class="idea" tabindex="0" role="button" aria-expanded="false">
+
+        <div class="number">02</div>
+
+        <h3>Challenge</h3>
+
+        <p class="idea-summary">
+          Question the assumptions creating the constraint.
+        </p>
+
+        <div class="idea-extra">
+          Some constraints are real. Others exist simply because
+          nobody has challenged them yet.
+        </div>
+
+      </article>
+
+
+      <article class="idea" tabindex="0" role="button" aria-expanded="false">
+
+        <div class="number">03</div>
+
+        <h3>Create</h3>
+
+        <p class="idea-summary">
+          Turn interesting thinking into something tangible.
+        </p>
+
+        <div class="idea-extra">
+          Engineering, experimentation and technology become useful
+          when ideas move beyond discussion and into reality.
+        </div>
+
+      </article>
+
+    </div>
+
+  </section>
+
+
+  <!-- CONTACT -->
+
+  <section class="contact-section">
+
+    <div class="eyebrow">
+      Start a conversation
+    </div>
+
+    <h2>Have an interesting problem?</h2>
+
+    <p>
+      Sometimes the best place to start is simply asking a different question.
+    </p>
+
+    <a
+      class="button button-primary"
+      href="mailto:steve@thefluxions.co.uk?subject=The%20Fluxions%20Enquiry"
+    >
+      steve@thefluxions.co.uk
+    </a>
+
+  </section>
+
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    © <span id="year"></span> The Fluxions
+
+    <span class="visits" id="visit-counter"></span>
+
+  </footer>
+
+
+  <script>
+
+    /*
+       TAGLINE ROTATION
+    */
+
+    const messages = [
+      "Thinking past the edge of the possible",
+      "Question the constraint",
+      "Challenge the obvious",
+      "Explore what could be"
+    ];
+
+    const tagline = document.getElementById("tagline");
+
+    let messageIndex = 0;
+
+    setInterval(() => {
+
+      tagline.style.opacity = "0";
+
+      setTimeout(() => {
+
+        messageIndex = (messageIndex + 1) % messages.length;
+
+        tagline.textContent = messages[messageIndex];
+
+        tagline.style.opacity = "1";
+
+      }, 400);
+
+    }, 4000);
+
+
+
+    /*
+       EXPLORE BUTTON
+    */
+
+    document
+      .getElementById("exploreButton")
+      .addEventListener("click", () => {
+
+        document
+          .getElementById("about")
+          .scrollIntoView({
+            behavior: "smooth"
+          });
+
+      });
+
+
+
+    /*
+       EXPANDABLE IDEA CARDS
+    */
+
+    document.querySelectorAll(".idea").forEach(card => {
+
+      const toggleCard = () => {
+        const expanded = card.classList.toggle("open");
+        card.setAttribute("aria-expanded", expanded ? "true" : "false");
+      };
+
+      card.addEventListener("click", toggleCard);
+
+      card.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          toggleCard();
+        }
+      });
+
+    });
+
+
+
+    /*
+       MOUSE GLOW
+    */
+
+    const glow = document.getElementById("glow");
+
+    document.addEventListener("mousemove", event => {
+
+      glow.style.left = event.clientX + "px";
+      glow.style.top = event.clientY + "px";
+
+    });
+
+
+
+    /*
+       VISIT COUNTER
+       Counts visits from the current browser.
+    */
+
+    try {
+
+      const visitKey = "fluxions-visits";
+
+      const visits =
+        (Number(localStorage.getItem(visitKey)) || 0) + 1;
+
+      localStorage.setItem(visitKey, visits);
+
+      document.getElementById("visit-counter").textContent =
+        "• " + visits.toLocaleString() + " visits";
+
+    } catch (error) {
+
+      document.getElementById("visit-counter").textContent = "";
+
+    }
+
+
+
+    /*
+       CURRENT YEAR
+    */
+
+    document.getElementById("year").textContent =
+      new Date().getFullYear();
+
+  </script>
+
+</body>
+</html>
